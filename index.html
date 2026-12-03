@@ -169,11 +169,14 @@ button{font:inherit;cursor:pointer}
 .galnav{display:flex;gap:8px;justify-content:flex-end}
 .galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
 .small{font-size:13px;color:var(--soft)}
+.galwrap{position:relative}
+.gbtn{position:absolute;z-index:3;top:var(--gt,40%);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--oli);color:#f1ecdf;font-size:26px;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .2s}
+.gbtn:hover{background:var(--sal)}.gbtn.l{left:12px}.gbtn.r{right:12px}
 </style>
 <section class="band" id="ambientes"><div class="wrap">
 <div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap"><div style="flex:1"><div class="hand">Um lar para chamar de seu</div><h2 style="margin-top:6px">Os ambientes</h2></div>
-<div class="galnav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próximo">→</button></div></div>
-<div class="gal" id="gal"></div>
+</div>
+<div class="galwrap"><button class="gbtn l" id="prev" aria-label="Ambiente anterior">‹</button><div class="gal" id="gal"></div><button class="gbtn r" id="next" aria-label="Próximo ambiente">›</button></div>
 <p class="small">*Imagens meramente ilustrativas.</p>
 </div></section>
 
@@ -332,7 +335,7 @@ footer b{color:#fff}
 <p class="disc">*Este Guia de Projeto tem caráter orientativo e serve para nortear as escolhas do cliente. Não é um documento técnico, contratual ou definitivo. Antes da execução, é fundamental validar medidas, materiais, disponibilidade e viabilidade com os profissionais responsáveis por cada etapa (marceneiro, eletricista, mestre de obras, entre outros), que poderão indicar as melhores opções para o caso.</p>
 </div></footer>
 
-<script src="imagens.js"></script>
+<script src="imagens.js?v=20261203"></script>
 <script>
 const IMG=window.IMG||{};
 document.querySelectorAll("img[data-img]").forEach(i=>i.src=IMG[i.dataset.img]);
@@ -357,6 +360,7 @@ $('#mdf').innerHTML=MDF.map(c=>`<div class="sw"><div class="c" style="background
 $('#gal').innerHTML=AMB.map(a=>`<figure class="slide"><img src="${IMG[a[0]]}" alt="Render: ${a[1]}" loading="lazy"><figcaption><h3>${a[1]}</h3><p>${a[2]}</p></figcaption></figure>`).join('');
 const gal=$('#gal');const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:'smooth'});
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+const gtop=()=>{const im=gal.querySelector('img');if(im&&im.offsetHeight)gal.parentNode.style.setProperty('--gt',(im.offsetTop+im.offsetHeight/2)+'px')};gal.querySelectorAll('img').forEach(i=>i.addEventListener('load',gtop));addEventListener('resize',gtop);gtop();
 gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 const rng=$('#rng'),cmp=$('#cmp');rng.oninput=()=>cmp.style.setProperty('--x',rng.value+'%');
