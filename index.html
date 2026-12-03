@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Noto+Serif:wght@400;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Guia de Projeto Studio Paula. Mesmo visual do modelo Studio 2F (Brinquedoteca Pátio Jardins); só muda o conteúdo. */
-:root{color-scheme:only light;--bg:light-dark(#f5ebe5,#1a1510);--card:light-dark(#fffcf8,#231c17);--ink:light-dark(#2e2820,#ece6d6);--soft:light-dark(#6e6456,#b5a99f);--oli:#505b32;--oli2:light-dark(#505b32,#a9b67a);--sal:#7a9478;--ceu:#b07255;--azul:#7a4535;--mad:#b87258;--are:#ddd0c6;--line:light-dark(#e4d7ce,#3a3028)}
+:root{color-scheme:only light;--bg:light-dark(#f2e8e1,#1a1510);--card:light-dark(#fdf8f5,#231c17);--ink:light-dark(#2e2420,#ece6d6);--soft:light-dark(#7a6a62,#b5a99f);--oli:#8c5a44;--oli2:light-dark(#8c5a44,#c9906e);--sal:#b87258;--ceu:#c9b4ae;--azul:#a06040;--mad:#b87258;--are:#e0d0c8;--line:light-dark(#dcc8be,#3a3028)}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -161,7 +161,7 @@ button{font:inherit;cursor:pointer}
 <style>
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px;scrollbar-width:thin}
 .slide{flex:0 0 min(86%,980px);scroll-snap-align:center;margin:0;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-.slide img{width:100%;display:block;object-fit:contain;background:#1c201a;max-height:60vh}
+.slide img{width:100%;display:block;object-fit:cover;aspect-ratio:16/9}
 .slide figcaption{padding:18px 22px 22px}
 .slide h3{font-size:26px;color:var(--oli2)}
 .slide p{margin:6px 0 0;color:var(--soft);max-width:70ch}
