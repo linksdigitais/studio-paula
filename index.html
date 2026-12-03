@@ -162,7 +162,7 @@ button{font:inherit;cursor:pointer}
 <style>
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px;scrollbar-width:thin}
 .slide{flex:0 0 min(86%,980px);scroll-snap-align:center;margin:0;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-.slide img{width:100%;display:block;object-fit:contain;background:var(--card)}
+.slide img{width:100%;height:auto;display:block;object-fit:fill}
 .slide figcaption{padding:18px 22px 22px}
 .slide h3{font-size:26px;color:var(--oli2)}
 .slide p{margin:6px 0 0;color:var(--soft);max-width:70ch}
@@ -411,7 +411,7 @@ h2{font-size:clamp(24px,3.4vw,38px)}
 .plan{max-width:100%}
 .zpanel img{aspect-ratio:16/7}
 .slide{flex:0 0 min(86%,820px)}
-.slide img{max-height:60vh;min-height:unset}
+.slide img{max-height:none;min-height:unset}
 .cmp{max-height:calc(100vh - 160px)}
 .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:none;margin-inline:0;gap:14px}
 .pal .sw{text-align:left}.sw .c{height:72px}.sw .t{padding:12px 14px 14px;font-size:13px}.sw h3{font-size:18px}
