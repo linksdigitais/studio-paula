@@ -228,6 +228,9 @@ button{font:inherit;cursor:pointer}
 .buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .buy a{flex:1 1 30%;min-height:44px;display:grid;place-items:center;text-align:center;padding:6px 8px;border-radius:12px;background:#e3ead8;border:1.5px solid var(--oli);color:var(--oli);text-decoration:none;font-weight:700;font-size:13.5px;line-height:1.2}
 .buy a small{display:block;font-weight:600;opacity:.8;font-size:12px}
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.buy a{min-width:0;padding:8px 10px;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.buy a small{overflow-wrap:anywhere;line-height:1.25;margin-top:2px}
 .buy a:hover{background:var(--oli);color:#fff}
 .check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--oli)}
