@@ -191,7 +191,7 @@ button{font:inherit;cursor:pointer}
 .pairs button.on{background:var(--oli);color:#f1ecdf;border-color:var(--oli)}
 @media(max-width:820px){.ba{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" style="padding-top:0;background:color-mix(in srgb,var(--are) 55%,var(--bg))"><div class="wrap ba">
+<section class="band" style="background:color-mix(in srgb,var(--are) 55%,var(--bg))"><div class="wrap ba">
 <div><div class="hand">Mesmo espaço, novas possibilidades</div><h2 style="margin:6px 0 14px">Antes e depois</h2>
 <p class="lead">Arraste a linha sobre a imagem para comparar o studio de hoje com a proposta. As paredes brancas ganham madeira, verde sálvia e marcenaria sob medida.</p>
 <div class="pairs" id="pairs"><button class="on" data-p="1">Sala e jantar</button><button data-p="Q">Quarto</button><button data-p="2">Entrada e cozinha</button></div></div>
@@ -400,19 +400,27 @@ render();
 }
 </script>
 <style id="tela">
-/* AJUSTE DE TELA: margens alinhadas e seções que cabem numa tela de notebook */
-.band{padding-block:clamp(36px,4.6vw,68px)}
-.nav{padding-inline:max(5vw,16px)}.nav .wrap{padding-inline:0}
-.hero .in{padding-inline:0;width:calc(100% - 2*max(5vw,16px))}
+/* AJUSTE DE TELA: escala reduzida para caber em notebook 15" */
+html{font-size:14px}
+.band{padding-block:clamp(24px,3.2vw,48px)}
+.nav{padding-inline:max(4vw,14px)}.nav .wrap{padding-inline:0}
+.hero .in{padding-inline:0;width:calc(100% - 2*max(4vw,14px))}
+.hero{min-height:min(78vh,620px)}
+.hero h1{font-size:clamp(36px,6vw,72px)}
+h2{font-size:clamp(24px,3.4vw,38px)}
 .plan{max-width:100%}
 .zpanel img{aspect-ratio:16/7}
-.slide img{max-height:none;min-height:unset}
-.cmp{max-height:calc(100vh - 150px)}
-.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:none;margin-inline:0;gap:16px}
-.pal .sw{text-align:left}.sw .c{height:88px}.sw .t{padding:14px 16px 16px;font-size:14px}.sw h3{font-size:20px}
+.slide{flex:0 0 min(86%,820px)}
+.slide img{max-height:60vh;min-height:unset}
+.cmp{max-height:calc(100vh - 160px)}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:none;margin-inline:0;gap:14px}
+.pal .sw{text-align:left}.sw .c{height:72px}.sw .t{padding:12px 14px 14px;font-size:13px}.sw h3{font-size:18px}
 .subt{text-align:left}
 #cores .subt+.lead{text-align:left!important;margin-left:0!important}
 .prs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card h3{font-size:19px}
+.pics img{aspect-ratio:4/3}
 @media(max-width:700px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.prs{grid-template-columns:minmax(0,1fr)}}
 
